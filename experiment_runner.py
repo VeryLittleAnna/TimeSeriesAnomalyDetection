@@ -87,6 +87,10 @@ def run_single_experiment(config_path: str, save_plots: bool = True):
     logger = setup_experiment_logging(results_dir, exp_name)
     logger.info(f"Starting experiment: {exp_name}")
     logger.info(f"Results will be saved to: {results_dir}")
+
+    if config['data'].get('protocol') == 'goldrick_fixed':
+        from goldrick_protocol import run_protocol
+        return run_protocol(config, results_dir, logger)
     
     # Сохранение графиков в подпапку
     plots_dir = results_dir / "plots"
